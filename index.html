@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAY THE MIC 공식 홈페이지</title>
+<meta name="claude:search" content="가상의 래퍼 서바이벌 오디션 프로그램 PAY THE MIC의 공식 홈페이지 시안. 입장 버튼을 누르면 비트가 흐르고, 참가자 프로필 카드, 실시간 순위, 응원 투표, 제작진 공지를 볼 수 있다. 검정과 빨강의 힙합 무드로 꾸민 오디션 프로그램 사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f2f2f2;--red:#e3121b;--dim:#8a8a8a;--line:#2a2a2a;--card:#141414}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.kr{font-family:"Black Han Sans",sans-serif;font-weight:400}
+.en{font-family:Anton,sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;text-align:center;padding:20px;transition:opacity .5s}
+#gate.off{opacity:0;pointer-events:none}
+#gate .logo{font-size:clamp(56px,14vw,150px);line-height:.9;letter-spacing:.01em}
+#gate .logo b{color:var(--red);font-weight:400}
+#gate p{color:var(--dim);margin:18px 0 28px}
+#enter{background:var(--red);color:#fff;border:0;padding:16px 44px;font-size:20px;font-family:Anton,sans-serif;letter-spacing:.06em;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+#enter:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+<div id="gate">
+  <div>
+    <div class="logo en">PAY<br>THE <b>MIC</b></div>
+    <p>마이크 값을 치를 준비가 됐다면.</p>
+    <button id="enter">ENTER ▶</button>
+  </div>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+nav .brand{font-size:24px;text-decoration:none}
+nav .brand b{color:var(--red);font-weight:400}
+nav .links{display:flex;gap:16px;margin-left:auto;overflow-x:auto;font-weight:700;font-size:15px}
+nav .links a{text-decoration:none;white-space:nowrap;padding:8px 0}
+nav .links a:hover{color:var(--red)}
+#bgm{background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;flex:none}
+#bgm.on{border-color:var(--red);color:var(--red)}
+@media(max-width:600px){nav .links{display:none}#bgm{margin-left:auto}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand en" href="#top">PAY THE <b>MIC</b></a>
+    <div class="links">
+      <a href="#cast">참가자</a><a href="#schedule">일정</a><a href="#judges">심사위원</a><a href="#rank">순위</a><a href="#vote">응원 투표</a><a href="#notice">공지</a>
+    </div>
+    <button id="bgm" aria-label="배경음악 켜기/끄기">♪</button>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:#000;border-bottom:6px solid var(--red)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(78vh,640px);padding-block:48px}
+.hero h1{font-size:clamp(64px,11vw,140px);line-height:.88}
+.hero h1 b{color:var(--red);font-weight:400;display:block}
+.hero .tag{display:inline-block;background:var(--red);color:#fff;padding:4px 12px;font-weight:900;margin-bottom:18px}
+.hero p{color:#cfcfcf;max-width:34em;margin:20px 0 0}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats div{border-left:3px solid var(--red);padding-left:12px}
+.stats strong{display:block;font-family:Anton,sans-serif;font-size:36px;font-weight:400;line-height:1}
+.stats span{color:var(--dim);font-size:14px}
+.mic{width:100%;max-width:440px;justify-self:center}
+.eq{display:flex;gap:5px;align-items:flex-end;height:60px;margin-top:22px}
+.eq i{flex:1;background:var(--red);height:15%;transition:height .08s}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.mic{max-width:260px;order:-1}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">SEASON 1 · 1차 예선 진행 중</span>
+      <h1 class="en">PAY THE<b>MIC</b></h1>
+      <p>대한민국 힙합 서바이벌. 무대에 설 자격은 실력으로 산다. 마이크 값을 치르지 못한 자는 떠난다.</p>
+      <div class="stats">
+        <div><strong>8,460</strong><span>지원자</span></div>
+        <div><strong>64</strong><span>예선 합격 목걸이</span></div>
+        <div><strong>1</strong><span>우승자</span></div>
+      </div>
+      <div class="eq" id="eq" aria-hidden="true"></div>
+    </div>
+    <svg class="mic" viewBox="0 0 300 380" role="img" aria-label="빨간 조명을 받는 마이크">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="35%" r="60%"><stop offset="0" stop-color="#e3121b" stop-opacity=".55"/><stop offset="1" stop-color="#e3121b" stop-opacity="0"/></radialGradient>
+        <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#555"/></pattern>
+      </defs>
+      <circle cx="150" cy="130" r="150" fill="url(#g)"/>
+      <rect x="95" y="40" width="110" height="150" rx="55" fill="#1c1c1c" stroke="#e3121b" stroke-width="4"/>
+      <rect x="99" y="44" width="102" height="142" rx="51" fill="url(#mesh)"/>
+      <rect x="92" y="150" width="116" height="14" fill="#e3121b"/>
+      <path d="M128 190h44l-8 120h-28z" fill="#222" stroke="#333"/>
+      <rect x="126" y="215" width="48" height="10" fill="#e3121b"/>
+      <path d="M150 310 Q150 360 210 372" stroke="#333" stroke-width="6" fill="none"/>
+      <text x="150" y="122" text-anchor="middle" font-family="Anton" font-size="26" fill="#fff">PTM</text>
+    </svg>
+  </div>
+</header>
+
+<style>
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.head h2{font-size:clamp(32px,5vw,48px)}
+.head h2 span{color:var(--red)}
+.note{color:var(--dim);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--red)}
+.ph{aspect-ratio:4/5;background:linear-gradient(180deg,#1d1d1d,#0c0c0c);display:grid;place-items:center;position:relative}
+.ph svg{width:62%;opacity:.9}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
+.num,.style{z-index:1}
+.body h3 small{font-family:Anton,sans-serif;color:var(--red);font-size:16px;margin-left:8px;letter-spacing:.04em;font-weight:400}
+.num{position:absolute;top:10px;left:10px;font-family:Anton,sans-serif;font-size:42px;color:var(--red);line-height:1}
+.style{position:absolute;bottom:10px;left:10px;background:#000;border:1px solid var(--red);color:#fff;font-size:13px;padding:2px 8px}
+.body{padding:14px 16px 16px}
+.body h3{font-size:24px}
+.body p{color:#bdbdbd;font-size:14px;margin:6px 0 12px}
+.tnote{width:44px;height:44px;border-radius:50%;background:#000;color:#fff;border:1px solid var(--line);font-size:18px;flex:none;display:grid;place-items:center}
+.tnote:hover,.tnote.on{background:var(--red);border-color:var(--red)}
+.tnote.on{animation:nb .6s ease-in-out infinite alternate}
+@keyframes nb{to{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.tnote.on{animation:none}}
+.body .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pf .hd{display:flex;align-items:center;gap:12px}
+.card[data-p]{cursor:pointer}
+.more{position:absolute;bottom:10px;right:10px;z-index:1;font-family:Anton,sans-serif;font-size:13px;color:#fff;letter-spacing:.05em;opacity:.8}
+.card[data-p]:hover .more{color:var(--red);opacity:1}
+dialog#pf{padding:0;border:1px solid var(--red);background:var(--card);color:var(--ink);width:min(92vw,720px);max-height:90vh}
+dialog#pf::backdrop{background:rgba(0,0,0,.8)}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;min-height:320px}
+.pf .in{padding:24px}
+.pf h3{font-size:30px;margin:0}.pf h3 small{font-family:Anton,sans-serif;color:var(--red);font-size:20px;margin-left:8px;font-weight:400}
+.pf .st{color:var(--dim);font-size:14px;margin:4px 0 18px}
+.pf dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px}
+.pf dt{color:var(--red);font-weight:900;font-size:13px}.pf dd{margin:0}
+.pf .kw{display:flex;gap:6px;flex-wrap:wrap}.pf .kw span{border:1px solid var(--red);padding:2px 10px;font-size:13px}
+.pf .x{position:absolute;top:8px;right:8px;width:40px;height:40px;background:#000;color:#fff;border:1px solid var(--line);font-size:18px}
+@media(max-width:600px){.pf{grid-template-columns:1fr}.pf img{min-height:0;aspect-ratio:4/3}}
+</style>
+<dialog id="pf" aria-label="참가자 프로필"></dialog>
+<section id="cast">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="kr">참가자 <span>CAST</span></h2>
+      <span class="note">SEASON 1 주목할 참가자 7인</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.ev{background:var(--card);border:1px solid var(--line);padding:14px 16px;position:relative}
+.ev .dd{font-family:Anton,sans-serif;color:var(--red);font-size:28px;line-height:1}
+.ev .dt{color:var(--dim);font-size:13px;margin-left:6px}
+.ev b{display:block;font-size:18px;margin:8px 0 4px}
+.ev p{color:#bdbdbd;font-size:13px;margin:0}
+.ev.now{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.ev.now::after{content:"ON AIR";position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:2px 6px}
+.ev.fin{background:#1a0506;border-color:var(--red)}
+.ev.rest{background:transparent;border-style:dashed}
+.ev.rest .dd{color:#555}
+.ev.rest b{color:var(--dim)}
+.ev.rest p{color:#666}
+</style>
+<section id="schedule">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="kr">시즌1 <span>일정</span></h2>
+      <span class="note">2026.06.01 ~ 06.23 · 23일간의 서바이벌</span>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.jd{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);padding:20px}
+.jd .en{font-family:Anton,sans-serif;color:var(--red);font-size:14px;letter-spacing:.08em}
+.jd h3{font-size:26px;margin:4px 0 6px}
+.jd h3 small{color:var(--dim);font-size:14px;font-weight:400;margin-left:6px}
+.jd p{color:#cfcfcf;font-size:14px;margin:0 0 14px}
+.jd .kw{display:flex;gap:6px;flex-wrap:wrap}.jd .kw span{border:1px solid var(--line);color:#bdbdbd;padding:2px 10px;font-size:13px}
+</style>
+<section id="judges">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="kr">심사위원 <span>JUDGES</span></h2>
+      <span class="note">전원 현역 래퍼 · 연출 구민석 PD</span>
+    </div>
+    <div class="jg" id="jg"></div>
+  </div>
+</section>
+
+<style>
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);padding:12px 16px}
+.row .r{font-family:Anton,sans-serif;font-size:28px;color:var(--dim)}
+.row:first-child .r{color:var(--red)}
+.bar{height:8px;background:#222;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .6s}
+.row .pct{font-family:Anton,sans-serif;font-size:22px}
+.chg{font-size:13px;margin-left:8px}
+.up{color:#ff5a5f}.dn{color:var(--dim)}
+</style>
+<section id="rank">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="kr">실시간 <span>순위</span></h2>
+      <span class="note">응원 투표 반영 · 예시 데이터</span>
+    </div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<style>
+#vote .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+#vote p{color:#cfcfcf}
+.vbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.vbtns button{min-height:56px;background:#000;color:#fff;border:2px solid var(--line);font-weight:900;font-size:16px}
+.vbtns button:hover{border-color:var(--red)}
+.vbtns button.picked{background:var(--red);border-color:var(--red)}
+#vmsg{color:var(--red);font-weight:700;min-height:1.5em;margin-top:12px}
+@media(max-width:760px){#vote .wrap{grid-template-columns:1fr}}
+</style>
+<section id="vote">
+  <div class="wrap">
+    <div>
+      <h2 class="kr" style="font-size:clamp(32px,5vw,48px)">응원 <span style="color:var(--red)">투표</span></h2>
+      <p>하루 한 번, 살아남길 바라는 참가자에게 마이크를 건네세요. 다음 라운드 탈락자 결정에 반영됩니다.</p>
+      <div id="vmsg" role="status"></div>
+    </div>
+    <div class="vbtns" id="vbtns"></div>
+  </div>
+</section>
+
+<style>
+.list{border-top:2px solid var(--red)}
+.post{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.post .t{font-size:13px;font-weight:900;color:var(--red)}
+.post .d{color:var(--dim);font-size:13px}
+.post b{font-weight:700}
+@media(max-width:600px){.post{grid-template-columns:1fr}}
+</style>
+<section id="notice">
+  <div class="wrap">
+    <div class="head"><h2 class="kr">제작진 <span>공지</span></h2></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<style>
+footer{padding:40px 0 56px;color:var(--dim);font-size:13px}
+footer .en{font-size:28px;color:var(--ink)}
+footer .en b{color:var(--red);font-weight:400}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="en">PAY THE <b>MIC</b></div>
+    <p>이 페이지는 롤플레이 「추구미는 래퍼 여친」 속 가상의 프로그램 홈페이지입니다. 등장 인물과 단체는 모두 허구예요.</p>
+  </div>
+</footer>
+
+<style>
+#player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(8,8,8,.96);backdrop-filter:blur(8px);border-top:2px solid var(--red)}
+#player .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding-block:8px}
+#player .np{min-width:0}
+#player .np small{display:block;color:var(--red);font-family:Anton,sans-serif;font-size:12px;letter-spacing:.08em}
+#player .np b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#player .ctl{display:flex;gap:4px}
+#player .ctl button{background:none;border:1px solid var(--line);color:var(--ink);min-width:44px;height:44px;font-size:15px}
+#player .ctl button:hover{border-color:var(--red);color:var(--red)}
+#player #pp{background:var(--red);border-color:var(--red);color:#fff}
+#player .bar{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+#seek{flex:1;accent-color:var(--red);height:20px}
+body{padding-bottom:120px}
+@media(max-width:600px){#player .ctl button.sk{display:none}}
+</style>
+<div id="player" role="region" aria-label="OST 플레이어">
+  <div class="wrap">
+    <div class="np"><small id="pn">OST 1/8</small><b id="pt">PAY THE MIC (메인 테마)</b></div>
+    <div class="ctl">
+      <button id="pprev" aria-label="이전 곡">⏮</button>
+      <button id="pback" class="sk" aria-label="10초 뒤로">-10</button>
+      <button id="pp" aria-label="재생/일시정지">▶</button>
+      <button id="pfwd" class="sk" aria-label="10초 앞으로">+10</button>
+      <button id="pnext" aria-label="다음 곡">⏭</button>
+    </div>
+    <div class="bar"><span id="tc">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><span id="td">0:00</span></div>
+  </div>
+  <audio id="au" preload="metadata"></audio>
+  <audio id="cau" preload="none"></audio>
+</div>
+<script>
+{
+const cast=[
+  {n:"윤해솔",e:"YH",img:"haesol",y:"데뷔 3개월 차",age:22,h:187,m:"ESFP",k:["능글","여유만만","자신감"],f:"숏폼 스타 · 딸기우유 러버",s:"멜로디 랩·트랩",d:"숏폼 한 곡으로 데뷔 3개월 만에 뜬 신예. 카메라만 켜지면 웃는다.",bpm:140,v:24,c:2},
+  {n:"위제하",e:"MUTE",img:"jeha",y:"배틀 씬 6년 차",age:25,h:184,m:"INTP",k:["독설","나른함","귀차니즘"],f:"배틀 랩 출신 · 고양이 집사",s:"디스 랩",d:"배틀 씬 6년 차. 말 한마디로 상대를 무너뜨리는 독설가.",bpm:92,v:15,c:1},
+  {n:"주한별",e:"PIN",img:"hanbyeol",y:"3년 차",age:20,h:191,m:"ENFP",k:["텐션 최고","분위기 메이커","수다"],f:"무대 의상 직접 제작 · 헤어핀 수집",s:"실험적 힙합",d:"장르 불명, 텐션 최고. 무대 의상도 직접 만든다.",bpm:128,v:11,c:3},
+  {n:"정해담",e:"ON",img:"haedam",y:"2년 차",age:29,h:182,m:"ISFJ",k:["다정","안정감","존댓말"],f:"낮엔 편의점 알바 · 보리차파",s:"소울 힙합",d:"늦게 시작한 2년 차. 이야기하듯 담백하게 뱉는 진심.",bpm:84,v:6,c:-1},
+  {n:"도휘",e:"DOHWI",img:"dohwi",y:"10년 차",age:27,h:188,m:"ISTP",k:["과묵","단답","존재감"],f:"비트 직접 제작 · LP 수집",s:"붐뱁",d:"심사위원 자리를 거절하고 참가자로 왔다. 랩하는 사람이면 다 아는 이름.",bpm:88,v:21,c:0},
+  {n:"탁나연",e:"RUSH",img:"nayeon",y:"언더 5년 차",age:24,h:172,m:"ESTP",k:["직설","센 언니","속사포"],f:"인형 뽑기 고수",s:"하드 래핑",d:"언더에서 제일 세다는 여자 래퍼. 속사포로 무대를 찢는다.",bpm:150,v:9,c:1},
+  {n:"여은채",e:"은하",img:"eunchae",y:"3년 차",age:23,h:164,m:"INTJ",k:["나른함","승부욕","웃으며 팩폭"],f:"체스 대회 입상 · 헤드폰 필수",s:"R&B 랩",d:"소속사 없이 차트에 오른 인디 래퍼. 웃으면서 뼈를 때린다.",bpm:96,v:14,c:-2}
+];
+const $=s=>document.querySelector(s);
+
+$("#grid").innerHTML=cast.map((c,i)=>`<article class="card" data-p="${i}" tabindex="0" aria-label="${c.n} 프로필 보기">
+  <div class="ph"><img src="img/${c.img}.jpg" alt="${c.n} 프로필 사진" loading="lazy"><span class="num">${String(i+1).padStart(3,"0")}</span><span class="style">${c.s}</span><span class="more">PROFILE +</span></div>
+  <div class="body"><div class="hd"><h3 class="kr">${c.n}<small>${c.e}</small></h3></div><p>${c.d}</p></div></article>`).join("");
+
+function ranks(){
+  const sorted=cast.map((c,i)=>({...c,i})).sort((a,b)=>b.v-a.v);
+  const tot=cast.reduce((a,c)=>a+c.v,0);
+  $("#rows").innerHTML=sorted.map((c,k)=>`<div class="row"><span class="r">${k+1}</span>
+    <div><b>${c.n}</b><span class="chg ${c.c>0?"up":"dn"}">${c.c>0?"▲"+c.c:c.c<0?"▼"+(-c.c):"-"}</span><div class="bar"><i style="width:${(c.v/sorted[0].v*100).toFixed(0)}%"></i></div></div>
+    <span class="pct">${(c.v/tot*100).toFixed(1)}%</span></div>`).join("");
+}
+ranks();
+
+let picked=null;
+try{picked=localStorage.getItem("ptm-vote")}catch(e){}
+function vbtns(){
+  $("#vbtns").innerHTML=cast.map((c,i)=>`<button data-v="${i}" class="${picked==i?"picked":""}">${c.n}</button>`).join("");
+}
+vbtns();
+if(picked!==null&&cast[picked])$("#vmsg").textContent=`오늘은 ${cast[picked].n}에게 마이크를 건넸어요.`;
+$("#vbtns").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(picked!==null){$("#vmsg").textContent="오늘 투표는 이미 끝났어요. 내일 다시!";return}
+  picked=b.dataset.v;cast[picked].v+=3;cast[picked].c+=1;
+  try{localStorage.setItem("ptm-vote",picked)}catch(e){}
+  vbtns();ranks();$("#vmsg").textContent=`${cast[picked].n}에게 마이크를 건넸어요!`;
+});
+
+function openPf(i){const c=cast[i],d=$("#pf");
+  d.innerHTML=`<button class="x" aria-label="닫기">✕</button><div class="pf"><img src="img/${c.img}.jpg" alt="${c.n}"><div class="in"><div class="hd"><h3 class="kr">${c.n}<small>${c.e}</small></h3></div><p class="st">${c.s}</p><dl><dt>나이</dt><dd>${c.age}세</dd><dt>키</dt><dd>${c.h}cm</dd><dt>MBTI</dt><dd>${c.m}</dd><dt>경력</dt><dd>${c.y}</dd><dt>특징</dt><dd>${c.f}</dd></dl><div class="kw">${c.k.map(x=>`<span>#${x}</span>`).join("")}</div></div></div>`;
+  d.showModal();}
+$("#grid").addEventListener("click",e=>{if(e.target.closest(".tnote"))return;const ph=e.target.closest(".card[data-p]");if(ph)openPf(ph.dataset.p)});
+$("#grid").addEventListener("keydown",e=>{if(e.target.closest(".tnote"))return;const ph=e.target.closest(".card[data-p]");if(ph&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPf(ph.dataset.p)}});
+$("#pf").addEventListener("click",e=>{if(e.target.id==="pf"||e.target.closest(".x"))$("#pf").close()});
+const judges=[
+  ["SEO TAEKYEONG","서태경",48,"28년 차, 한국 힙합 1세대. 이 판의 시작부터 마이크를 잡아 온 사람.",["다혈질","직설","의리"]],
+  ["BAEK SEUNGHYUN","백승현",38,"대형 힙합 레이블 대표. 우승자에게 레이블 계약권을 건다.",["온화","완벽주의","칭찬에 인색"]],
+  ["JIN HARAM","진하람",33,"다른 힙합 오디션 첫 여성 우승자. 점수표 앞에서 봐주는 법이 없다.",["냉정","독설","공정"]],
+  ["NOEUL","노을",31,"아이돌 그룹 래퍼 출신 예능 MC. 무대와 카메라를 동시에 읽는다.",["능글","눈치 빠름","예능감"]]
+];
+$("#jg").innerHTML=judges.map(j=>`<div class="jd"><span class="en">${j[0]}</span><h3 class="kr">${j[1]}<small>${j[2]}세</small></h3><p>${j[3]}</p><div class="kw">${j[4].map(k=>`<span>#${k}</span>`).join("")}</div></div>`).join("");
+const sched=[
+  ["D1","06.01(월)","1·2차 예선","오전 무반주 랩, 오후 60초 비트 랩. 200명 중 64명에게 합격 목걸이."],
+  ["D2","06.02(화)","1:1 배틀","같은 비트 위 맞대결. 64명이 승자와 패자로 갈린다."],
+  ["D3","06.03(수)","휴식"],
+  ["D4","06.04(목)","패자부활전","1:1 배틀 패자 32명 중 16명만 다시 무대에."],
+  ["D5","06.05(금)","휴식"],
+  ["D6","06.06(토)","싸이퍼","순서 없는 끼어들기 랩. 48명에서 32명으로."],
+  ["D7","06.07(일)","휴식"],
+  ["D8","06.08(월)","게릴라 마이크","숨겨진 마이크를 먼저 잡아라. 우승자는 팀 선택 우선권."],
+  ["D9","06.09(화)","프로듀서 공연","심사위원 4인의 무대, 그리고 팀 선택."],
+  ["D10~13","06.10~06.13","송캠프","3박 4일 합숙. 프로듀서와 함께 팀 음원 제작."],
+  ["D14","06.14(일)","휴식"],
+  ["D15","06.15(월)","팀 음원 미션","송캠프 곡으로 팀 대결. 32명에서 24명으로."],
+  ["D16","06.16(화)","휴식"],
+  ["D17","06.17(수)","디스 배틀","지목하고, 맞받아친다. 24명에서 16명으로."],
+  ["D18","06.18(목)","휴식"],
+  ["D19","06.19(금)","본선","프로듀서와 만든 신곡 무대. 16명에서 8명으로."],
+  ["D20","06.20(토)","휴식"],
+  ["D21","06.21(일)","세미파이널","피처링 게스트와 무대. 파이널 TOP 4 결정."],
+  ["D22","06.22(월)","휴식"],
+  ["D23","06.23(화)","파이널 생방송","실시간 문자 투표. 단 한 명의 우승자."]
+];
+$("#tl").innerHTML=sched.map((e,k)=>`<div class="ev${k===0?" now":""}${k===sched.length-1?" fin":""}${e[3]?"":" rest"}"><span class="dd">${e[0]}</span><span class="dt">${e[1]}</span><b>${e[2]}</b><p>${e[3]||"촬영 없음 · 출연자 귀가"}</p></div>`).join("");
+const posts=[
+  ["긴급","촬영 중 결원 발생에 따른 추가 출연자 투입 안내","06.02"],
+  ["공지","1·2차 예선 합격자 64인 확정, 합격 목걸이 수령 안내","06.01"],
+  ["주의","예선 현장 무단 촬영 및 스포일러 게시 자제 부탁드립니다","05.29"],
+  ["모집","PAY THE MIC 방청객 모집 (2차 예선 60초 랩 심사)","05.20"]
+];
+$("#list").innerHTML=posts.map(p=>`<div class="post"><span class="t">${p[0]}</span><b>${p[1]}</b><span class="d">${p[2]}</span></div>`).join("");
+
+/* 임시 비트: 실제 곡(mp3)이 생기면 교체 */
+let ctx=null,timer=null,step=0,curBpm=0,playing=null;
+const eq=$("#eq");eq.innerHTML="<i></i>".repeat(16);const bars=[...eq.children];
+function hit(f,dur,type,vol,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(type==="sine")o.frequency.exponentialRampToValueAtTime(40,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur)}
+function noise(dur,vol,t,hp){const b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type="highpass";f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(ctx.destination);s.start(t)}
+const kick=[1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0],snare=[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1];
+const bass=[55,0,0,0,0,0,55,0,0,0,65,0,0,0,49,0];
+function tick(){
+  const t=ctx.currentTime+.05,i=step%16;
+  if(kick[i])hit(150,.4,"sine",.9,t);
+  if(snare[i])noise(.18,.5,t,1500);
+  noise(.04,i%2?.08:.15,t,7000);
+  if(bass[i])hit(bass[i],.35,"triangle",.35,t);
+  bars.forEach((b,k)=>b.style.height=(10+Math.random()*(kick[i]||snare[i]?90:45))+"%");
+  step++;
+}
+function start(bpm){
+  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+  ctx.resume();stop();curBpm=bpm;step=0;timer=setInterval(tick,60000/bpm/4);
+}
+function stop(){clearInterval(timer);timer=null;document.querySelectorAll(".tnote.on").forEach(p=>p.classList.remove("on"));cau.pause();playing=null}
+
+const tracks=[
+  ["audio/01_pay_the_mic.mp3","PAY THE MIC (메인 테마)"],
+  ["audio/02_anyone.mp3","아무나 세워 (막내 테마)"],
+  ["audio/03_on_air.mp3","On Air (러브 테마)"],
+  ["audio/04_face_off.mp3","Face Off (디스 배틀 테마)"],
+  ["audio/05_necklace_hunt.mp3","목걸이 사냥"],
+  ["audio/06_main_round.mp3","본선"],
+  ["audio/07_necklace.mp3","목걸이 (탈락 테마)"],
+  ["audio/08_last_mic.mp3","마지막 마이크 (엔딩)"]
+];
+const au=$("#au"),cau=$("#cau");let ti=0,eqT=null;
+const fmt=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
+function load(i){ti=(i+tracks.length)%tracks.length;au.src=tracks[ti][0];$("#pt").textContent=tracks[ti][1];$("#pn").textContent="OST "+(ti+1)+"/"+tracks.length;$("#seek").value=0;$("#tc").textContent="0:00"}
+function playT(){if(playing)stop();const p=au.play();if(p)p.catch(()=>{});}
+function sync(){const on=!au.paused;$("#pp").textContent=on?"❚❚":"▶";$("#bgm").classList.toggle("on",on);
+  clearInterval(eqT);if(on){eqT=setInterval(()=>bars.forEach(b=>b.style.height=(10+Math.random()*85)+"%"),120)}else bars.forEach(b=>b.style.height="15%")}
+au.addEventListener("play",sync);au.addEventListener("pause",sync);
+au.addEventListener("ended",()=>{load(ti+1);playT()});
+au.addEventListener("loadedmetadata",()=>$("#td").textContent=fmt(au.duration));
+au.addEventListener("timeupdate",()=>{if(au.duration){$("#seek").value=au.currentTime/au.duration*1000;$("#tc").textContent=fmt(au.currentTime)}});
+$("#seek").addEventListener("input",e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration});
+$("#pp").addEventListener("click",()=>{au.paused?playT():au.pause()});
+$("#pnext").addEventListener("click",()=>{load(ti+1);playT()});
+$("#pprev").addEventListener("click",()=>{if(au.currentTime>3){au.currentTime=0}else{load(ti-1)}playT()});
+$("#pback").addEventListener("click",()=>{au.currentTime=Math.max(0,au.currentTime-10)});
+$("#pfwd").addEventListener("click",()=>{if(au.duration)au.currentTime=Math.min(au.duration-.5,au.currentTime+10)});
+load(0);
+$("#enter").addEventListener("click",()=>{$("#gate").classList.add("off");playT()});
+$("#bgm").addEventListener("click",()=>{au.paused?playT():au.pause()});
+/* 캐릭터 테마: cast[i].song(mp3)이 있으면 그 곡, 없으면 임시 비트 */
+let resumeOst=false;
+function charStop(resume){stop();if(resume&&resumeOst)playT();resumeOst=false}
+function charPlay(i){
+  if(playing===i){charStop(true);return}
+  if(!playing)resumeOst=!au.paused;
+  au.pause();stop();
+  const c=cast[i];
+  if(c.song){cau.src=c.song;const p=cau.play();if(p)p.catch(()=>{})}else start(c.bpm||90);
+  playing=i;document.querySelectorAll('.tnote[data-i="'+i+'"]').forEach(n=>n.classList.add("on"));
+}
+cau.addEventListener("ended",()=>charStop(true));
+document.addEventListener("click",e=>{const b=e.target.closest(".tnote[data-i]");if(!b)return;e.stopPropagation();charPlay(b.dataset.i)});
+}
+</script>
+</body>
+</html>
